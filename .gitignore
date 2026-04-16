@@ -1,0 +1,105 @@
+# =========================
+# GENERAL
+# =========================
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+*.swp
+
+# =========================
+# ENV FILES (IMPORTANT)
+# =========================
+.env
+.env.*
+!.env.example
+
+# =========================
+# PYTHON (BACKEND)
+# =========================
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# Python packaging
+build/
+dist/
+*.egg-info/
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# Flask / FastAPI
+instance/
+*.sqlite3
+
+# ML models & datasets (customize if needed)
+backend/models/*.pt
+backend/models/*.h5
+backend/data/
+*.pkl
+
+# =========================
+# NODE / REACT (FRONTEND)
+# =========================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Build output
+build/
+dist/
+
+# React specific
+.next/
+out/
+coverage/
+
+# Vite
+vite.svg
+
+# =========================
+# IDE / EDITORS
+# =========================
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+# =========================
+# OS GENERATED
+# =========================
+Desktop.ini
+
+# =========================
+# TYPESCRIPT
+# =========================
+*.tsbuildinfo
+
+# =========================
+# DOCKER (if used)
+# =========================
+docker-compose.override.yml
+
+# =========================
+# TESTING
+# =========================
+.coverage
+htmlcov/
+
+# =========================
+# CACHE
+# =========================
+.cache/

@@ -1,0 +1,154 @@
+/* ── DermLens Global Styles ─────────────────────────────────────────────── */
+
+:root {
+  --cream:       #F7F3EC;
+  --cream-warm:  #F0E9DC;
+  --beige:       #E4D9C4;
+  --beige-mid:   #D4C4A5;
+  --beige-dark:  #BBA882;
+  --olive:       #6B7A3C;
+  --olive-light: #8A9A52;
+  --olive-pale:  #B8C47A;
+  --olive-dark:  #3D4A1E;
+  --olive-deep:  #2A3415;
+  --brown:       #8B6914;
+  --brown-light: #A88030;
+  --text-dark:   #2C2A1E;
+  --text-mid:    #5C5840;
+  --text-light:  #8A8468;
+  --white:       #FEFCF8;
+
+  --ff-display: 'DM Serif Display', 'Cormorant Garamond', Georgia, serif;
+  --ff-heading: 'Cormorant Garamond', Georgia, serif;
+  --ff-body:    'Jost', system-ui, sans-serif;
+
+  --shadow-sm:  0 2px 8px rgba(44,42,30,0.08);
+  --shadow-md:  0 8px 32px rgba(44,42,30,0.12);
+  --shadow-lg:  0 20px 60px rgba(44,42,30,0.18);
+  --shadow-olive: 0 8px 32px rgba(107,122,60,0.25);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--ff-body);
+  background: var(--cream);
+  color: var(--text-dark);
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* ── Scrollbar ──────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--cream-warm); }
+::-webkit-scrollbar-thumb { background: var(--beige-dark); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: var(--olive-light); }
+
+/* ── Selection ──────────────────────────────────────────────────────────── */
+::selection { background: var(--olive-pale); color: var(--olive-deep); }
+
+/* ── Utility classes ────────────────────────────────────────────────────── */
+.font-display   { font-family: var(--ff-display); }
+.font-heading   { font-family: var(--ff-heading); }
+.font-body      { font-family: var(--ff-body); }
+
+/* ── Keyframe animations ────────────────────────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes slideRight {
+  from { opacity: 0; transform: translateX(-24px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.93); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes float {
+  0%,100% { transform: translateY(0px) rotate(0deg); }
+  33%      { transform: translateY(-18px) rotate(2deg); }
+  66%      { transform: translateY(-8px) rotate(-1.5deg); }
+}
+@keyframes floatSlow {
+  0%,100% { transform: translateY(0px) rotate(0deg); }
+  50%      { transform: translateY(-26px) rotate(3deg); }
+}
+@keyframes spin3d {
+  from { transform: rotateY(0deg) rotateX(15deg); }
+  to   { transform: rotateY(360deg) rotateX(15deg); }
+}
+@keyframes pulse-glow {
+  0%,100% { box-shadow: 0 0 0 0 rgba(107,122,60,0); }
+  50%      { box-shadow: 0 0 0 12px rgba(107,122,60,0.12); }
+}
+@keyframes shimmer {
+  from { background-position: -200% 0; }
+  to   { background-position: 200% 0; }
+}
+@keyframes ripple {
+  0%   { transform: scale(0.8); opacity: 1; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+@keyframes drawLine {
+  from { stroke-dashoffset: 1000; }
+  to   { stroke-dashoffset: 0; }
+}
+@keyframes rotate-slow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+@keyframes breathe {
+  0%,100% { transform: scale(1); }
+  50%      { transform: scale(1.04); }
+}
+@keyframes grain {
+  0%,100% { transform: translate(0,0); }
+  10%  { transform: translate(-2%,-3%); }
+  30%  { transform: translate(3%,-1%); }
+  50%  { transform: translate(-1%, 2%); }
+  70%  { transform: translate(2%, 1%); }
+  90%  { transform: translate(-3%, 3%); }
+}
+
+/* ── Animation utility classes ──────────────────────────────────────────── */
+.anim-fade-up  { animation: fadeUp 0.7s cubic-bezier(.22,1,.36,1) both; }
+.anim-fade-in  { animation: fadeIn 0.6s ease both; }
+.anim-scale-in { animation: scaleIn 0.5s cubic-bezier(.22,1,.36,1) both; }
+.anim-float    { animation: float 6s ease-in-out infinite; }
+.anim-float-slow { animation: floatSlow 9s ease-in-out infinite; }
+.anim-breathe  { animation: breathe 4s ease-in-out infinite; }
+
+.delay-100 { animation-delay: 0.1s; }
+.delay-200 { animation-delay: 0.2s; }
+.delay-300 { animation-delay: 0.3s; }
+.delay-400 { animation-delay: 0.4s; }
+.delay-500 { animation-delay: 0.5s; }
+.delay-600 { animation-delay: 0.6s; }
+.delay-700 { animation-delay: 0.7s; }
+
+/* ── Grain overlay ──────────────────────────────────────────────────────── */
+.grain-overlay {
+  position: fixed;
+  inset: -50%;
+  width: 200%;
+  height: 200%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.45;
+  animation: grain 8s steps(10) infinite;
+}
+
+/* ── Shimmer skeleton ───────────────────────────────────────────────────── */
+.shimmer {
+  background: linear-gradient(90deg, var(--beige) 25%, var(--cream-warm) 50%, var(--beige) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.8s infinite;
+}
